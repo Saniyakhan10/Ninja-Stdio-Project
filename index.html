@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ninja Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css ">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        a {
+            text-decoration: none;
+        }
+        
+        body {
+            height: auto;
+            background-color: #030728;
+        }
+        
+        .nav {
+            background-color: #030728;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 70px;
+            z-index: 10;
+            position: fixed;
+            top: 0;
+            width: 100%;
+        }
+        
+        .parent1 {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .parent2 {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .p1 img {
+            width: 170px;
+            height: auto;
+            padding-top: 5px;
+        }
+        
+        .p2 {
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .p3 {
+            display: flex;
+            align-items: center;
+            border-radius: 10px;
+            gap: 8px;
+            padding: 8px 15px;
+            background-color: rgb(14, 14, 65);
+        }
+        
+        .p3 input {
+            background: none;
+            border: none;
+            color: white;
+            width: 250px;
+            outline: none;
+            font-size: 15px;
+        }
+        
+        .p4 i {
+            font-size: 20px;
+            color: white;
+        }
+        
+        .p5 img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .parent3 {
+            display: flex;
+            width: 100%;
+            height: auto;
+        }
+        
+        .main {
+            width: 75%;
+            /* background-color: pink; */
+            padding: 20px;
+            /* height: 100vh; */
+            min-height: 100vh;
+            display: flex;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+        
+        .tt {
+            position: relative;
+            /* top: 120px;
+            left: 60px; */
+            height: 300px;
+            width: 350px;
+            flex: 1;
+            margin-top: 110px;
+            margin-left: 30px;
+        }
+        
+        .tt img {
+            width: 350px;
+            height: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+        
+        .tt img:hover {
+            transform: scale(1.14);
+            filter: brightness(1.4);
+            z-index: 8;
+        }
+        
+        .t1 {
+            position: absolute;
+            bottom: 10px;
+            left: 17px;
+            color: rgb(191, 191, 80);
+            font-weight: bold;
+            font-size: 45px;
+        }
+        
+        .t2 {
+            position: absolute;
+            bottom: 10px;
+            left: 70px;
+            color: rgb(191, 191, 80);
+            font-weight: bold;
+            font-size: 45px;
+            text-align: center;
+        }
+        
+        .t3 {
+            position: absolute;
+            bottom: 10px;
+            left: 30px;
+            color: rgb(191, 191, 80);
+            font-weight: bold;
+            font-size: 45px;
+        }
+        
+        .parent4 {
+            /* max-width: 1800px; */
+            margin: 0 auto;
+        }
+        
+        h2 {
+            font-size: 25px;
+            margin-top: 70px;
+            color: white;
+            position: relative;
+            right: 10px;
+        }
+        
+        .parent5 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 10px;
+            justify-content: space-evenly;
+            position: relative;
+            right: 10px;
+        }
+        
+        .song {
+            position: relative;
+            display: flex;
+            align-items: center;
+            /* background-color: rgba(255, 255, 255, 0.05); */
+            width: 450px;
+            height: 150px;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+            /* overflow: hidden; */
+        }
+        
+        .song:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: scale(1.03);
+        }
+        
+        .song img {
+            width: 130px;
+            height: 80%;
+            object-fit: cover;
+            margin-left: 10px;
+            /* margin-bottom: 10px;
+            border-radius: 10px; */
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .div1 {
+            text-align: center;
+            padding: 10px 10px;
+            color: white;
+        }
+        
+        .div1 h3 {
+            margin: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            /* color: #e0e0e0; */
+        }
+        
+        .div1 p {
+            margin: 0;
+            font-size: 14px;
+            color: #bbb;
+        }
+        
+        .div2 {
+            font-size: 15px;
+            color: #e0e0e0;
+            padding-left: 160px;
+        }
+        
+        .menu {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 18px;
+            color: rgb(193, 189, 189);
+            cursor: pointer;
+        }
+        
+        .menu1 {
+            position: absolute;
+            top: 30px;
+            left: 88%;
+            font-size: 18px;
+            color: green;
+            cursor: pointer;
+        }
+        
+        .quene {
+            position: absolute;
+            bottom: 1px;
+            right: 60px;
+            font-size: 18px;
+            color: green;
+            cursor: pointer;
+        }
+        /* .menu1 .quene1 {
+            position: absolute;
+            top: 90px;
+            right: 90px;
+            font-size: 18px;
+            color: green;
+            cursor: pointer;
+        }
+         */
+        
+        .dropdown {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 10;
+            background-color: white;
+            list-style: none;
+            border-radius: 10px;
+            position: absolute;
+            top: 25px;
+            right: 0;
+            padding: 5px 0;
+            width: 160px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dropdown1 {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 10;
+            background-color: white;
+            list-style: none;
+            border-radius: 10px;
+            position: absolute;
+            top: 20px;
+            right: 10px;
+            padding: 10px 0;
+            width: 120px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dropdown li {
+            color: grey;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            padding: 5px 10px;
+            transition: background 0.6s ease;
+        }
+        
+        .dropdown1 li {
+            color: grey;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            padding: 5px 10px;
+            transition: background 0.6s ease;
+        }
+        
+        .dropdown li:hover {
+            background-color: rgba(92, 90, 90, 0.1);
+            transform: scale(1.02);
+        }
+        
+        .dropdown1 li:hover {
+            background-color: rgba(92, 90, 90, 0.1);
+            transform: scale(1.02);
+        }
+        
+        .menu:hover .dropdown {
+            display: flex;
+        }
+        
+        .menu1:hover .dropdown1 {
+            display: flex;
+        }
+        /* Atists */
+        
+        .popular {
+            padding-top: 30px;
+        }
+        
+        .popular h1 {
+            color: white;
+            padding-bottom: 10px;
+            font-size: 28px;
+            position: relative;
+            right: 10px;
+        }
+        
+        .parent11 {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-top: 10px;
+            position: relative;
+            right: 10px;
+        }
+        
+        .div4 img {
+            width: 140px;
+            height: 140px;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: transform 0.5s ease, filter 0.4s ease;
+        }
+        
+        .div4 img:hover {
+            transform: scale(1.12);
+            filter: brightness(0.5);
+            transition: 0.3s ease;
+        }
+        
+        .div4 p {
+            color: white;
+            font-size: 15px;
+            text-align: center;
+            padding: 8px;
+        }
+        /* other section pic */
+        
+        .parent12 {
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex;
+            gap: 30px;
+            padding-top: 20px;
+            margin-top: 30px;
+            position: relative;
+            right: 20px;
+        }
+        
+        .div5 img {
+            width: 130px;
+            height: 130px;
+            border-radius: 100px;
+            position: relative;
+            left: 30px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+        
+        .div5 img:hover {
+            transform: scale(1.12);
+            filter: brightness(0.5);
+            transition: 0.4s ease;
+        }
+        
+        .parent13 {
+            display: flex;
+            gap: 25px;
+            padding-top: 30px;
+            position: relative;
+            right: 20px;
+        }
+        
+        .div6 {
+            position: relative;
+        }
+        
+        .div6 img {
+            cursor: pointer;
+            width: 320px;
+            height: 150;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .div6:hover img {
+            transform: scale(0.9);
+            filter: brightness(0.5);
+        }
+        
+        .div6 .pic1 {
+            position: absolute;
+            top: 40%;
+            left: 120px;
+            color: white;
+            font-weight: bold;
+            font-size: 35px;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .div6 .pic2 {
+            position: absolute;
+            top: 40%;
+            left: 90px;
+            color: white;
+            font-weight: bold;
+            font-size: 35px;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .div6 .pic3 {
+            position: absolute;
+            top: 40%;
+            left: 80px;
+            color: white;
+            font-weight: bold;
+            font-size: 35px;
+            text-align: center;
+            cursor: pointer;
+        }
+        /* 4th div wala section */
+        
+        .parent14 {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            position: relative;
+            bottom: 20px;
+            right: 10px;
+        }
+        
+        .parent15 {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            position: relative;
+            bottom: 40px;
+            right: 10px;
+        }
+        
+        #heading {
+            color: white;
+            position: relative;
+            bottom: 40px;
+        }
+        
+        #heading2 {
+            color: white;
+            position: relative;
+            bottom: 60px;
+        }
+        
+        .div7 img {
+            width: 150px;
+            height: 140px;
+            transition: all 0.4s ease-in-out;
+        }
+        
+        .div7 img:hover {
+            transform: scale(1.08);
+            filter: brightness(0.9);
+        }
+        
+        .div7 p {
+            color: white;
+            font-size: 14px;
+            margin: 6px;
+        }
+        /* side bar section css*/
+        
+        .side {
+            width: 25%;
+            /* background-color: red; */
+            padding: 20px;
+            position: fixed;
+            right: 0;
+            top: 80px;
+            overflow-y: auto;
+            color: white;
+            height: calc(100vh - 80px);
+        }
+        
+        .side h2 {
+            margin-bottom: 15px;
+            font-size: 22px;
+            color: white;
+        }
+        
+        .parent8 {
+            list-style: decimal-leading-zero;
+            padding-top: 20px;
+            padding-left: 30px;
+            counter-reset: none;
+        }
+        
+        .parent8 li {
+            display: list-item;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            margin-bottom: 12px;
+            color: white;
+        }
+        
+        .parent8 li:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: scale(1.02);
+        }
+        
+        .parent8 img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin: 0 10px;
+            vertical-align: middle;
+        }
+        
+        .song-info {
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 10px;
+        }
+        
+        .parent8 i {
+            float: right;
+            font-size: 18px;
+            color: #bfbfbf;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-top: 17px;
+            transition: color 0.3s ease;
+        }
+        
+        .parent8 i:hover {
+            color: #ff4b5c;
+        }
+        /* footer */
+        
+        footer {
+            background-color: rgb(74, 69, 69);
+            display: flex;
+            justify-content: space-evenly;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            z-index: 10;
+            align-items: center;
+        }
+        
+        .left {
+            display: flex;
+            position: relative;
+            left: 10px;
+        }
+        
+        .left img {
+            width: 70px;
+            height: 70px;
+            margin: 3px;
+        }
+        
+        .name {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            top: 18px;
+            left: 10px;
+        }
+        
+        .name h3 {
+            color: white;
+            margin-bottom: 2px;
+            font-weight: 500;
+            font-size: 20px;
+        }
+        
+        .name p {
+            color: rgb(217, 213, 213);
+            font-size: 15px;
+        }
+        
+        .name1 {
+            position: relative;
+            top: 30px;
+            left: 30px;
+            /* color: rgb(181, 168, 168); */
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        /* footer center */
+        
+        .center {
+            position: relative;
+            left: 320px;
+            bottom: 10px;
+            display: flex;
+            gap: 50px;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .center i {
+            position: relative;
+            left: 30px;
+        }
+        
+        .music {
+            position: relative;
+            top: 30px;
+            width: 480px;
+            right: 450px;
+            cursor: pointer;
+        }
+        
+        .t {
+            display: flex;
+        }
+        
+        #t1 {
+            position: relative;
+            top: 30px;
+            right: 470px;
+        }
+        
+        #t2 {
+            position: relative;
+            top: 30px;
+            right: 430px;
+        }
+        /* right footer */
+        
+        .right {
+            position: relative;
+            left: 30px;
+            display: flex;
+            gap: 30px;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .volume {
+            position: relative;
+            right: 20px;
+            cursor: pointer;
+        }
+        
+        .name2 {
+            position: relative;
+            right: 40px;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <div class="parent1">
+            <div class="p1">
+                <img src="ninja.png" alt=" Ninja studio ">
+            </div>
+
+            <div class="p2">Favourites</div>
+        </div>
+
+        <div class="parent2">
+
+            <div class="p3">
+                <i class="fa-solid fa-magnifying-glass" style="color: #b8babc;"></i><input type="text" placeholder="Search"> <i class="fa-solid fa-microphone" style="color: #b3b8c2;"></i> </input>
+            </div>
+
+            <div class="p4"><i class="fa-solid fa-bell" style="color: #ffffff;"></i> </div>
+
+            <div class="p5">
+                <img src="https://i.scdn.co/image/ab67616100005174304d3dd0ed0fef6a64ba1dd7" alt=""> </div>
+        </div>
+    </div>
+
+    <!-- main section  -->
+
+    <div class="parent3">
+        <di class="main">
+
+            <div class="tt"> <img src="https://img.freepik.com/premium-photo/silhouette-group-friends-having-picnic-park-amazing-sunset_356893-2278.jpg" alt="1st img">
+                <div class="t1">Friendship Beats</div>
+            </div>
+
+            <div class="tt"> <img src="https://thumbs.dreamstime.com/b/dj-performing-vibrant-indoor-concert-arena-crowd-dancing-under-colorful-synchronized-lights-375505317.jpg" alt="img 2">
+                <div class="t2">Party Nights</div>
+            </div>
+
+            <div class="tt"><img src="https://static.vecteezy.com/system/resources/thumbnails/068/460/544/small/romantic-couple-dancing-under-string-lights-at-an-enchanting-wedding-reception-in-a-beautiful-outdoor-setting-at-night-photo.jpeg" alt="img 3">
+                <div class="t3">Romantic Vibes</div>
+            </div>
+
+            <!-- lateast release -->
+            <div class="parent4">
+                <h2>Latest Release</h2>
+                <div class="parent5">
+                    <div class="song">
+                        <div class="menu">
+                            <i class="fa-solid fa-ellipsis" style="color: #ffffff;"></i>
+                            <ul class="dropdown">
+                                <li><i class="fa-solid fa-play" style="color: #878686;"></i>Play now</li>
+                                <li><i class="fa-solid fa-plus" style="color:  #878686;"></i>Add to Queue</li>
+                                <li><i class="fa-solid fa-heart" style="color:  #878686;"></i>Add to Favourite</li>
+                                <li><i class="fa-solid fa-circle-info" style="color:  #878686;"></i>Get info</li>
+                            </ul>
+                        </div>
+
+                        <img src="https://a10.gaanacdn.com/gn_img/albums/10q3ZR1352/q3ZR54mN35/size_m.jpg" alt="Onism">
+                        <div class="div1">
+                            <h3>Dooron Doroon</h3>
+                            <p>AUG 11, 2025</p>
+                        </div>
+                        <div class="div2">4:44</div>
+                    </div>
+                    <div class="song">
+                        <div class="menu">
+                            <i class="fa-solid fa-ellipsis" style="color: #ffffff;"></i>
+                            <ul class="dropdown">
+                                <li><i class="fa-solid fa-play" style="color:  #878686;"></i>Play now</li>
+                                <li><i class="fa-solid fa-plus" style="color:  #878686;"></i>Add to Queue</li>
+                                <li><i class="fa-solid fa-heart" style="color:  #878686;"></i>Add to Favourite</li>
+                                <li><i class="fa-solid fa-circle-info" style="color:  #878686;"></i>Get info</li>
+                            </ul>
+                        </div>
+                        <img src="https://c.saavncdn.com/142/Ibadat-From-Ishq-e-Laa-Original-Soundtrack--Urdu-2022-20220128112518-500x500.jpg" alt="Onism">
+                        <div class="div1">
+                            <h3>Ibadat</h3>
+                            <p>AUG 11, 2025</p>
+                        </div>
+                        <div class="div2">4:44</div>
+                    </div>
+
+                    <div class="song">
+                        <div class="menu">
+                            <i class="fa-solid fa-ellipsis" style="color: #ffffff;"></i>
+                            <ul class="dropdown">
+                                <li><i class="fa-solid fa-play" style="color:  #878686;"></i>Play now</li>
+                                <li><i class="fa-solid fa-plus" style="color:  #878686;"></i>Add to Queue</li>
+                                <li><i class="fa-solid fa-heart" style="color:  #878686;"></i>Add to Favourite</li>
+                                <li><i class="fa-solid fa-circle-info" style="color:  #878686;"></i>Get info</li>
+                            </ul>
+                        </div>
+                        <img src="https://i.ytimg.com/vi/Zl0O_KXc-Ao/maxresdefault.jpg" alt="Onism">
+                        <div class="div1">
+                            <h3>Keti Ko</h3>
+                            <p>AUG 11, 2025</p>
+                        </div>
+                        <div class="div2">4:44</div>
+                    </div>
+
+                    <div class="song">
+                        <div class="menu">
+                            <i class="fa-solid fa-ellipsis" style="color: #ffffff;"></i>
+                            <ul class="dropdown">
+                                <li><i class="fa-solid fa-play" style="color:  #878686;"></i>Play now</li>
+                                <li><i class="fa-solid fa-plus" style="color:  #878686;"></i>Add to Queue</li>
+                                <li><i class="fa-solid fa-heart" style="color:  #878686;"></i>Add to Favourite</li>
+                                <li><i class="fa-solid fa-circle-info" style="color:  #878686;"></i>Get info</li>
+                            </ul>
+                        </div>
+                        <img src="https://i.ytimg.com/vi/cYmdJdcivU4/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAILf_tfrajxXt0HWzGWOh8Ngqm3A" alt="Onism">
+                        <div class="div1">
+                            <h3>Paaro</h3>
+                            <p>AUG 11, 2025</p>
+                        </div>
+                        <div class="div2">4:44</div>
+                    </div>
+                </div>
+                <!-- Popular artists -->
+                <div class="popular">
+                    <h1>Popular artists</h1>
+                    <div class="parent11">
+                        <a href="https://saniyakhan10.github.io/web1/" target="_blank">
+                            <div class="div4"><img src="ed-sheeran-img.jpg" alt="img">
+                                <p>Ed Sheeran</p>
+                            </div>
+                        </a>
+                        <a href=" https://saniyakhan10.github.io/web2/" target="_blank">
+                            <div class="div4"><img src="coldplay-img.jpg " alt="img">
+                                <p>Cold Play</p>
+                            </div>
+                        </a>
+                        <a href="https://saniyakhan10.github.io/web3/" target="_blank">
+                            <div class="div4"><img src=" https://www.deccanchronicle.com/h-upload/2025/02/26/1894167-untitleddesign14.webp " alt="img">
+                                <p> Amal Malik</p>
+                            </div>
+                        </a>
+
+                        <a href="https://saniyakhan10.github.io/web4/" target="_blank">
+                            <div class="div4"><img src="https://cdn-images.dzcdn.net/images/cover/1ef811b41feb81c71f236beeaf34d54d/0x1900-000000-80-0-0.jpg " alt="img">
+                                <p>Arijit Singh</p>
+                            </div>
+                        </a>
+                        <a href="https://saniyakhan10.github.io/web5/" target="_blank">
+                            <div class="div4"><img src="https://cdn.bollywoodmdb.com/fit-in/celebrities/images-1/400x600/shreya-ghoshal-8807.jpg " alt="img">
+                                <p>Shreya Ghoshal</p>
+                            </div>
+                        </a>
+                        <a href=" https://saniyakhan10.github.io/web6/" target="_blank">
+                            <div class="div4"><img src="https://i.pinimg.com/736x/85/a0/f6/85a0f6796cb3b0456ef6aed0f10d42ce.jpg" alt="img">
+                                <p>Jubin Nautiyal</p>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- other section pic -->
+                    <div class="parent12">
+                        <div class="div5"><img src=" station-img-3 (1).jpg " alt="img ">
+
+                        </div>
+                        <div class="div5 "><img src="latesteng6.png " alt="img ">
+
+                        </div>
+                        <div class="div5 "><img src="latesteng2.png " alt="img ">
+
+                        </div>
+                        <div class="div5 "><img src="station-img-2.jpg " alt="img ">
+
+                        </div>
+                        <div class="div5 "><img src="party.png " alt="img ">
+
+                        </div>
+                        <div class="div5 "><img src="https://a10.gaanacdn.com/gn_img/albums/Bp1bAynb02/1bAyXxd4b0/size_m.jpg" alt="img ">
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 3rd div wala section -->
+                <div class="parent13">
+                    <div class="div6"><img src="https://media.istockphoto.com/id/501387734/photo/dancing-friends.jpg?s=612x612&w=0&k=20&c=SoTKXXMiJYnc4luzJz3gIdfup3MI8ZlROFNXRBruc10=" alt="">
+                        <p class="pic1">Party</p>
+                    </div>
+                    <div class="div6"><img src="https://media.istockphoto.com/id/611607148/photo/dj-console-desk-at-nightclub.jpg?s=612x612&w=0&k=20&c=2mlEWzTzaXj7hll3aYQdiyMLWizwFnBsZE3gIHoh3dQ=" alt="img">
+                        <p class="pic2">Electronic</p>
+                    </div>
+                    <div class="div6"><img src="roadtrip.png" alt="">
+                        <p class="pic3">Road Trip</p>
+                    </div>
+                </div>
+                <!-- 4th div wala section -->
+                <h2 id="heading">Latest English</h2>
+                <div class="parent14">
+
+                    <div class="div7"><img src="https://i.ytimg.com/vi/cYmdJdcivU4/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAILf_tfrajxXt0HWzGWOh8Ngqm3A" alt="img">
+                        <p>Qnism</p>
+                        <p>OCT 21,2025</p>
+                    </div>
+                    <div class="div7"><img src="latesteng6.png " alt="img">
+                        <p>Qnism</p>
+                        <p>OCT 21,2025</p>
+                    </div>
+                    <div class="div7"><img src=" 1.jpg" alt="img">
+                        <p>Qnism</p>
+                        <p>OCT 21,2025</p>
+                    </div>
+                    <div class="div7"><img src="https://c.saavncdn.com/121/Paaro-Hindi-2024-20240402130143-500x500.jpg" alt="img">
+                        <p>Qnism</p>
+                        <p>OCT 21,2025</p>
+                    </div>
+                    <div class="div7"><img src="4.jpg " alt="img">
+                        <p>Qnism</p>
+                        <p>OCT 21,2025</p>
+                    </div>
+                    <div class="div7"><img src="6.jpg " alt="img">
+                        <p>Qnism</p>
+                        <p>OCT 21,2025</p>
+                    </div>
+                </div>
+
+                <h2 id="heading2">Latest Hindi</h2>
+                <div class="parent15">
+
+                    <div class="div7"><img src="https://i.scdn.co/image/ab67616d0000b2732afef418848c2a0c91684322" alt="img">
+                        <p>Qnism</p>
+                        <p>OCT 21,2025</p>
+                    </div>
+                    <div class="div7"><img src="latesteng6.png " alt="img">
+                        <p>Qnism</p>
+                        <p>OCT 21,2025</p>
+                    </div>
+                    <div class="div7"><img src=" 1.jpg" alt="img">
+                        <p>Qnism</p>
+                        <p>OCT 21,2025</p>
+                    </div>
+                    <div class="div7"><img src="https://c.saavncdn.com/121/Paaro-Hindi-2024-20240402130143-500x500.jpg" alt="img">
+                        <p>Qnism</p>
+                        <p>OCT 21,2025</p>
+                    </div>
+                    <div class="div7"><img src="4.jpg " alt="img">
+                        <p>Qnism</p>
+                        <p>OCT 21,2025</p>
+                    </div>
+                    <div class="div7"><img src="6.jpg " alt="img">
+                        <p>Qnism</p>
+                        <p>OCT 21,2025</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Side bar section  -->
+            <div>
+                <div class=" side ">
+                    <h1>My Playlist</h1>
+
+                    <div class="menu1"> <i class="fa-solid fa-chevron-down" class="quene1"></i>
+                        <p class="quene">Queue</p>
+                        <ul class="dropdown1">
+                            <li><i class="fa-solid fa-play" style="color:  #878686;"></i>Playlists</li>
+                            <hr>
+                            <li><i class="fa-solid fa-plus" style="color:  #878686;"></i>Favourite Songs</li>
+
+                        </ul>
+                    </div>
+                    <ol class="parent8 ">
+                        <li>
+                            <img src="https://c.saavncdn.com/121/Paaro-Hindi-2024-20240402130143-500x500.jpg " alt="img ">
+                            <div class="song-info ">
+                                <p class="Q1 ">Mirage</p>
+                                <p class="Q2 ">Else</p>
+                            </div>
+                            <i class="fa-solid fa-heart "></i>
+
+                        </li>
+                        <li><img src="station-img-3.jpg " alt="img ">
+                            <div class="song-info ">
+                                <p class="Q1 ">Worry Bout Us</p>
+                                <p class="Q2 ">Rosie Lowe</p>
+                            </div>
+                            <i class="fa-solid fa-heart "></i>
+
+                        </li>
+                        <li><img src="https://i.scdn.co/image/ab67616d0000b2730e0a3f3a3d0b9d05e5e819cd" alt="img ">
+                            <div class="song-info ">
+                                <p class="Q1 ">New Skin</p>
+                                <p class="Q2 ">flume</p>
+                            </div>
+                            <i class="fa-solid fa-heart "></i>
+
+                        </li>
+                        <li><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL-HY3wt5QxwSTv1UBPYc0Un4MmOHFJWC6Ow&s" alt="img ">
+                            <div class="song-info ">
+                                <p class="Q1 ">Worry Bout Us</p>
+                                <p class="Q2 ">Rosie Lowe</p>
+                            </div>
+                            <i class="fa-solid fa-heart "></i>
+
+                        </li>
+                        <li><img src="https://a10.gaanacdn.com/gn_img/albums/Bp1bAynb02/1bAyXxd4b0/size_m.jpg " alt="img ">
+                            <div class="song-info ">
+                                <p class="Q1 ">New Skin</p>
+                                <p class="Q2 ">flume</p>
+                            </div>
+                            <i class="fa-solid fa-heart "></i>
+
+                        </li>
+                        <li><img src="https://i.scdn.co/image/ab67616d0000b2730e0a3f3a3d0b9d05e5e819cd " alt="img ">
+                            <div class="song-info ">
+                                <p class="Q1 ">Mirage</p>
+                                <p class="Q2 ">Else</p>
+                            </div>
+                            <i class="fa-solid fa-heart "></i>
+
+                        </li>
+                        <li><img src="https://c.saavncdn.com/121/Paaro-Hindi-2024-20240402130143-500x500.jpg" alt="img ">
+                            <div class="song-info ">
+                                <p class="Q1 ">Mirage</p>
+                                <p class="Q2 ">Else</p>
+                            </div>
+                            <i class="fa-solid fa-heart "></i>
+
+                        </li>
+                        <li><img src="station-img-3.jpg " alt="img ">
+                            <div class="song-info ">
+                                <p class="Q1 ">Worry Bout Us</p>
+                                <p class="Q2 ">Rosie Lowe</p>
+                            </div>
+                            <i class="fa-solid fa-heart "></i>
+
+                        </li>
+                        <li><img src="2.jpg " alt="img ">
+                            <div class="song-info ">
+                                <p class="Q1 ">New Skin</p>
+                                <p class="Q2 ">flume</p>
+                            </div>
+                            <i class="fa-solid fa-heart "></i>
+
+                        </li>
+                        <li><img src="9.jpg " alt="img ">
+                            <div class="song-info ">
+                                <p class="Q1 ">Mirage</p>
+                                <p class="Q2 ">Else</p>
+                            </div>
+                            <i class="fa-solid fa-heart "></i>
+
+                        </li>
+                        <li><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL-HY3wt5QxwSTv1UBPYc0Un4MmOHFJWC6Ow&s" alt="img ">
+                            <div class="song-info ">
+                                <p class="Q1 ">New Skin</p>
+                                <p class="Q2 ">flume</p>
+                            </div>
+                            <i class="fa-solid fa-heart "></i>
+
+                        </li>
+                        <li><img src="station-img-3.jpg " alt="img ">
+                            <div class="song-info ">
+                                <p class="Q1 ">Worry Bout Us</p>
+                                <p class="Q2 ">Rosie Lowe</p>
+                            </div>
+                            <i class="fa-solid fa-heart "></i>
+
+                        </li>
+
+                    </ol>
+                </div>
+            </div>
+
+            <footer>
+                <div class="left"><img src="https://c.saavncdn.com/633/Azhar-1-Hindi-2016-500x500.jpg" alt="img">
+                    <div class="name">
+                        <h3>Bol do na Zra</h3>
+                        <p>Amal Malik</p>
+                    </div>
+                    <div class="name1"> <i class="fa-regular fa-heart "></i>
+                        <i class="fa-solid fa-ban "></i></div>
+                </div>
+                <div class="center">
+                    <i class="fa-solid fa-shuffle"></i>
+                    <i class="fa-solid fa-backward-step"></i>
+                    <i class="fa-solid fa-pause"></i>
+                    <i class="fa-solid fa-forward-step"></i><i class="fa-solid fa-rotate-right"></i>
+                    <div class="t">
+                        <p id="t1">0:00</p> <input type="range" min="0" max="100" value="50" class="music" class="music">
+                        <p id="t2">0:44</p>
+                    </div>
+                </div>
+
+
+                <div class="right">
+                    <i class="fa-solid fa-list "></i>
+                    <i class="fa-solid fa-laptop "></i>
+                    <i class="fa-solid fa-volume-high"></i>
+                    <input type="range" min="0 " max="100 " value="50" class="volume">
+                    <div class="name2"> <i class="fas fa-expand"></i></div>
+                </div>
+
+            </footer>
+</body>
+
+</html>
+
+</html>
+
+</html>
